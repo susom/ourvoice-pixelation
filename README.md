@@ -7,17 +7,48 @@
 - This function will detect faces on uploaded images, obfuscate them, and save the resulting output to a google bucket.
 
 ## Deployment
-The following command can be run to deploy on cloud functions: 
+The following command can be run to deploy on cloud functions:
 
 ```
-gcloud functions deploy pixelateTrigger --runtime nodejs18 --trigger-resource transform_ov_walk_files --trigger-event google.storage.object.finalize --max-instances 20 --memory 512MB --timeout 120s --env-vars-file .env.yaml --docker-registry=artifact-registry
+gcloud functions deploy pixelateTrigger \
+  --project som-rit-ourvoice \
+  --region us-central1 \
+  --runtime nodejs22 \
+  --trigger-resource transform_ov_walk_files \
+  --trigger-event google.storage.object.finalize \
+  --max-instances 20 \
+  --memory 1024MB \
+  --timeout 240s \
+  --env-vars-file .env.yaml \
+  --docker-registry=artifact-registry
 ```
 
 Note that an `.env.yaml` file will need to be present with the following format:
 
 ```
-    projectId: <PROJECTID>
-    finalBucketName: <BUCKETNAME>
+projectId: <PROJECTID>
+finalBucketName: <BUCKETNAME>
+```
+
+The `.env.yaml` file is not checked into git.
+
+## Rollback
+
+To revert to the previous live version (Node.js 20, tag `live-pixelateTrigger-2025-07`):
+
+```
+git checkout live-pixelateTrigger-2025-07
+gcloud functions deploy pixelateTrigger \
+  --project som-rit-ourvoice \
+  --region us-central1 \
+  --runtime nodejs20 \
+  --trigger-resource transform_ov_walk_files \
+  --trigger-event google.storage.object.finalize \
+  --max-instances 20 \
+  --memory 1024MB \
+  --timeout 240s \
+  --env-vars-file .env.yaml \
+  --docker-registry=artifact-registry
 ```
 
 Before
