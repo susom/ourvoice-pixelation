@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Cloud function that triggers a blur feature upon facial recognition",
   "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "npx functions-framework --debug-brk --target=pixelateTrigger [--signature-type=http]"
@@ -14,12 +17,12 @@
     "uuid": ">=14.0.0"
   },
   "dependencies": {
-    "@google-cloud/storage": "^5.16.1",
-    "@google-cloud/vision": "^5.1.0",
+    "@google-cloud/storage": "^7.22.0",
+    "@google-cloud/vision": "^6.2.0",
     "gm": "^1.25.1"
   },
   "devDependencies": {
-    "@google-cloud/functions-framework": "^2.1.0",
+    "@google-cloud/functions-framework": "^5.0.5",
     "node-forge": ">=1.4.0"
   }
 }
