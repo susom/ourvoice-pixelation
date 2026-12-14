@@ -14,12 +14,13 @@
   "license": "ISC",
   "overrides": {
     "@tootallnate/once": ">=3.0.1",
-    "uuid": ">=14.0.0"
+    "uuid": ">=14.0.0",
+    "node-domexception": "file:./shims/domexception-shim"
   },
   "dependencies": {
     "@google-cloud/storage": "^7.22.0",
     "@google-cloud/vision": "^6.2.0",
-    "gm": "^1.25.1"
+    "node-domexception": "file:./shims/domexception-shim"
   },
   "devDependencies": {
     "@google-cloud/functions-framework": "^5.0.5",
