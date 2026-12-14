@@ -23,7 +23,6 @@
     "node-domexception": "file:./shims/domexception-shim"
   },
   "devDependencies": {
-    "@google-cloud/functions-framework": "^5.0.5",
-    "node-forge": ">=1.4.0"
+    "@google-cloud/functions-framework": "^5.0.5"
   }
 }
